@@ -3,6 +3,9 @@
   import Contact from './contact/+page.svelte';
   export let data;
   $: current = $lang;
+
+  // Kendi detay sayfası olan projeler (src/routes/projects/<slug>)
+  const projectsWithDetail = new Set(['nexuscontrol-sim']);
 </script>
 
 <svelte:head>
@@ -134,6 +137,9 @@
         <h3 class="project-title">{current === 'tr' ? project.title_tr : project.title_en}</h3>
         <p class="project-desc">{current === 'tr' ? project.desc_tr : project.desc_en}</p>
         <div class="project-links">
+          {#if projectsWithDetail.has(project.slug)}
+            <a class="project-link" href="/projects/{project.slug}">{current === 'tr' ? 'Detaylar' : 'Details'} →</a>
+          {/if}
           {#if project.links && project.links.length > 0}
             {#each project.links as link}
             <a class="project-link" href={link.url} target="_blank" rel="noreferrer">
@@ -568,6 +574,7 @@
     line-height: 1.7;
     color: var(--fg-secondary);
     margin-bottom: 0.875rem;
+    white-space: pre-line;
   }
   .project-links {
     display: flex;

@@ -51,12 +51,12 @@
           <span class="cv-place">NexusControl Sim</span>
         </div>
         <div class="cv-details">
-          <h3>{#if $lang === "tr"}Robotik & Simülasyon{:else}Robotics & Simulation{/if}</h3>
+          <h3>{#if $lang === "tr"}Endüstriyel Robot Kolu Simülasyon Yazılımı (Bireysel Proje){:else}Industrial Robot Arm Simulator (Personal Project){/if}</h3>
           <p>
             {#if $lang === "tr"}
-              Fanuc LR Mate 200iC robot kolunun URDF modelini manipüle ederek tüm eksenlerde hareket simülasyonu yapar. İleri ve ters kinematik hesaplarını gerçek zamanlı çözer; en hızlı ve en ekonomik yolları karşılaştırır. Anlık voltaj çekimini izler, engel tespitinde çarpışmadan kaçınır, çarpışma anında acil stop tetiklenir — tüm süreç canlı simülasyon ekranında görüntülenir. Yüklenen G-code dosyaları için lazer kesim haritası oluşturur, maliyet ve süre tahmini yapar; işlem hızlandırılmış modda da simüle edilebilir.
+              Python ve PyBullet ile URDF/Xacro tabanlı robot kollarını yükleyen; ileri/ters kinematik, çarpışma denetimli rota planlama, engelden kaçış ve acil stop içeren bir simülatör geliştirdim. Ters dinamikle eklem torku ve enerji tüketimini hesaplayıp hızlı ve ekonomik hareket profillerini süre, enerji ve maliyet açısından karşılaştırdım.
             {:else}
-              Simulates full-axis motion of a Fanuc LR Mate 200iC robotic arm via URDF model manipulation. Solves forward and inverse kinematics in real time, comparing the fastest and most energy-efficient paths. Monitors live voltage draw, performs obstacle avoidance and triggers emergency stop on collision — all visualized in a live simulation viewport. Generates laser-cutting maps from loaded G-code files with cost and time estimation; the process can be run in accelerated simulation mode.
+              Built a Python/PyBullet simulator that loads any URDF/Xacro robot arm, with forward/inverse kinematics, collision-checked route planning, obstacle detours and an emergency stop. Used inverse dynamics to estimate joint torques and energy use, comparing fast and economic motion profiles by time, energy and cost.
             {/if}
           </p>
           <div class="project-links">
