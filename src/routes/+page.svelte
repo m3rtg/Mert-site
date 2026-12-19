@@ -112,11 +112,11 @@
           {category}
         {/if}
       </h3>
-      <div class="skill-pills">
-        {#each categorySkills as skill}
-        <span class="pill">{skill.name}</span>
+      <ul class="skill-list">
+        {#each categorySkills as skill, i}
+        <li class="skill" style="--i: {i}">{skill.name}</li>
         {/each}
-      </div>
+      </ul>
     </div>
     {/each}
   </div>
@@ -492,33 +492,70 @@
     gap: 2.5rem;
   }
   .skill-group-title {
+    position: relative;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--fg-muted);
-    margin-bottom: 0.875rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: 1.125rem;
+    padding-bottom: 0.625rem;
     border-bottom: 1px solid var(--border);
+    transition: color 0.3s;
   }
-  .skill-pills {
+  /* Kısa sarı çizgi; grubun üzerine gelince tüm genişliğe uzar */
+  .skill-group-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--highlight);
+    transform: scaleX(0.12);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .skill-list {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.6rem 1.25rem;
   }
-  .pill {
-    font-size: 0.8rem;
+  /* Yetenekler tıklanabilir değil: kutu ve tekil hover yok, efekt gruba ait */
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--fg-secondary);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.3rem 0.65rem;
-    transition: border-color 0.18s, color 0.18s;
+    transition: color 0.3s;
+    transition-delay: calc(var(--i) * 45ms);
   }
-  .pill:hover {
-    border-color: var(--highlight);
-    color: var(--fg);
+  .skill::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--highlight);
+    opacity: 0.55;
+    transition: opacity 0.3s, box-shadow 0.3s;
+    transition-delay: inherit;
+  }
+  @media (hover: hover) {
+    .skill-group:hover .skill-group-title,
+    .skill-group:hover .skill { color: var(--fg); }
+    .skill-group:hover .skill-group-title::after { transform: scaleX(1); }
+    .skill-group:hover .skill::before {
+      opacity: 1;
+      box-shadow: 0 0 0 3px var(--highlight-subtle);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skill-group-title::after,
+    .skill,
+    .skill::before { transition: none; }
   }
 
   /* ══════════════════════════════
