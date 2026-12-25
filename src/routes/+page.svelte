@@ -83,7 +83,7 @@
     </div>
     <div class="about-aside">
       <div class="aside-stat">
-        <span class="stat-num">4</span>
+        <span class="stat-num">5</span>
         <span class="stat-label">{current === 'tr' ? 'Proje' : 'Projects'}</span>
       </div>
       <div class="aside-stat">

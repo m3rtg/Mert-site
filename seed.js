@@ -9,8 +9,20 @@ const MONGODB_URI = mongoUriLine.substring('MONGODB_URI='.length).trim();
 
 const projects = [
     {
-        slug: "nexuscontrol-sim",
+        slug: "4-eksenli-robot-kol",
         order: 1,
+        period: "2026",
+        category_tr: "Bitirme Projesi · Devam Ediyor",
+        category_en: "Capstone Project · In Progress",
+        title_tr: "4 Eksenli Robot Kol",
+        title_en: "4-Axis Robotic Arm",
+        desc_tr: "Fusion 360'ta tasarladığım, 3B yazıcıyla PETG'den ürettiğim, kayış-kasnak redüktörlü ve kremayer dişli tutuculu robot kol. Motor ve mil seçimini tork ve mukavemet hesaplarıyla yaptım; Arduino Mega üzerinde eş zamanlı eksen hareketi ve homing içeren kontrol yazılımını geliştiriyorum.",
+        desc_en: "Designed in Fusion 360 and 3D-printed in PETG, with belt-and-pulley reduction and a rack-and-pinion gripper. Selected motors and shafts through torque and strength calculations; developing control software on an Arduino Mega with synchronized multi-axis motion and homing.",
+        links: []
+    },
+    {
+        slug: "nexuscontrol-sim",
+        order: 2,
         period: "2026",
         category_tr: "Robotik & Simülasyon",
         category_en: "Robotics & Simulation",
@@ -28,7 +40,7 @@ const projects = [
     },
     {
         slug: "uartek-hava-savunma",
-        order: 2,
+        order: 3,
         period: "2024 – 2025",
         category_tr: "GUI / Teknofest",
         category_en: "GUI / Teknofest",
@@ -40,7 +52,7 @@ const projects = [
     },
     {
         slug: "uartek-rover",
-        order: 3,
+        order: 4,
         period: "2023 – 2025",
         category_tr: "Robotik",
         category_en: "Robotics",
@@ -63,7 +75,7 @@ const projects = [
     },
     {
         slug: "poyraz-robotaksi",
-        order: 4,
+        order: 5,
         period: "2022 – 2023",
         category_tr: "Otonom Sistemler",
         category_en: "Autonomous Systems",

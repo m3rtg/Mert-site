@@ -47,6 +47,23 @@
 
       <div class="cv-item">
         <div class="cv-meta">
+          <span class="cv-date">2026 — {#if $lang === "tr"}Devam Ediyor{:else}Present{/if}</span>
+          <span class="cv-place">{#if $lang === "tr"}4 Eksenli Robot Kol{:else}4-Axis Robotic Arm{/if}</span>
+        </div>
+        <div class="cv-details">
+          <h3>{#if $lang === "tr"}Bitirme Projesi (Bireysel){:else}Capstone Project (Individual){/if}</h3>
+          <p>
+            {#if $lang === "tr"}
+              Fusion 360'ta tasarladığım, 3B yazıcıyla PETG'den ürettiğim, kayış-kasnak redüktörlü ve kremayer dişli tutuculu robot kol. Motor ve mil seçimini tork ve mukavemet hesaplarıyla yaptım; Arduino Mega üzerinde eş zamanlı eksen hareketi ve homing içeren kontrol yazılımını geliştiriyorum.
+            {:else}
+              Designed in Fusion 360 and 3D-printed in PETG, with belt-and-pulley reduction and a rack-and-pinion gripper. Selected motors and shafts through torque and strength calculations; developing control software on an Arduino Mega with synchronized multi-axis motion and homing.
+            {/if}
+          </p>
+        </div>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-meta">
           <span class="cv-date">2026</span>
           <span class="cv-place">NexusControl Sim</span>
         </div>
